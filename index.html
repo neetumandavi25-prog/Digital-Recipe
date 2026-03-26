@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Recipe Treasure Hunt 🍳</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="logo">🍳 Recipe Treasure Hunt</div>
+            <div class="header-controls">
+                <button class="icon-btn" id="darkModeBtn" title="Toggle Dark Mode">🌙</button>
+                <button class="icon-btn" id="soundBtn" title="Toggle Sound">🔊</button>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main" id="gameArea">
+            <!-- Start Screen -->
+            <section class="screen start-screen" id="startScreen">
+                <div class="welcome-card">
+                    <h1>🍕 Welcome to the Recipe Treasure Hunt! 🥗</h1>
+                    <p>Solve clues to unlock hidden cooking tips and discover a delicious recipe!</p>
+                    <div class="food-icons">🍰 🍕 🥗 🍜 🍣 🥐 🥧</div>
+                    <button class="btn btn-primary" id="startBtn">Start Game 🎮</button>
+                </div>
+            </section>
+
+            <!-- Game Screen -->
+            <section class="screen game-screen hidden" id="gameScreen">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span id="levelIndicator">Clue 1/7</span>
+                        <span id="scoreDisplay">Score: 0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Timer -->
+                <div class="timer-container">
+                    <div class="timer" id="timer">
+                        <span class="timer-icon">⏱️</span>
+                        <span id="timerDisplay">05:00</span>
+                    </div>
+                </div>
+
+                <!-- Clue Card -->
+                <div class="clue-card">
+                    <div class="clue-header">
+                        <span class="clue-number" id="clueNumber">Clue #1</span>
+                        <span class="clue-icon">🔍</span>
+                    </div>
+                    <p class="clue-question" id="clueQuestion">Loading clue...</p>
+                    
+                    <div class="answer-section">
+                        <input type="text" class="answer-input" id="answerInput" placeholder="Enter your answer..." autocomplete="off">
+                        <button class="btn btn-submit" id="submitBtn">Submit ✅</button>
+                    </div>
+
+                    <button class="btn btn-hint" id="hintBtn">💡 Get Hint (-10 points)</button>
+                    <p class="hint-text hidden" id="hintText"></p>
+                </div>
+
+                <!-- Reward Section -->
+                <div class="reward-section hidden" id="rewardSection">
+                    <div class="reward-card">
+                        <div class="reward-icon">🎉</div>
+                        <h3>Correct! 🎉</h3>
+                        <p class="reward-tip" id="rewardTip"></p>
+                        <button class="btn btn-next" id="nextClueBtn">Next Clue ➡️</button>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div class="error-message hidden" id="errorMessage">
+                    <span>❌</span> <span id="errorText">Wrong answer! Try again.</span>
+                </div>
+            </section>
+
+            <!-- Final Screen -->
+            <section class="screen final-screen hidden" id="finalScreen">
+                <div class="final-card">
+                    <div class="trophy-icon">🏆</div>
+                    <h1>You Found the Treasure! 🎉</h1>
+                    <p class="congrats-text">Congratulations, Master Chef! 🌟</p>
+                    
+                    <div class="final-score">
+                        <div class="score-label">Final Score</div>
+                        <div class="score-value" id="finalScore">0</div>
+                    </div>
+
+                    <div class="time-taken">
+                        <span>⏱️ Time: </span>
+                        <span id="timeTaken">00:00</span>
+                    </div>
+
+                    <div class="recipe-reveal">
+                        <h2>🍲 Your Treasure Recipe</h2>
+                        <div class="recipe-name" id="recipeName">Classic Margherita Pizza</div>
+                        <div class="recipe-content" id="recipeContent">
+                            <!-- Recipe steps will be inserted here -->
+                        </div>
+                    </div>
+
+                    <button class="btn btn-restart" id="restartBtn">Play Again 🔄</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Audio elements for sound effects -->
+    <audio id="correctSound" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU"></audio>
+    <audio id="wrongSound" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
